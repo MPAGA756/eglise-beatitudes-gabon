@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : dim. 10 mai 2026 à 16:48
+-- Généré le : sam. 04 juil. 2026 à 22:37
 -- Version du serveur : 9.1.0
 -- Version de PHP : 8.3.14
 
@@ -196,7 +196,7 @@ CREATE TABLE IF NOT EXISTS `groupes_priere` (
   `fichier_pdf` varchar(255) DEFAULT NULL,
   `date_ajout` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `groupes_priere`
@@ -211,6 +211,26 @@ INSERT INTO `groupes_priere` (`id`, `nom`, `responsable`, `description`, `photo`
 (6, 'CHŒUR DE LA COMMUNAUTE  DES BEATITUDES', 'FANNY EYANG', 'Le chœur constitue une expression vivante de l’alliance communautaire, voulue et portée par la Communauté à mission évangélique.  \r\nIl a pour vocation de conduire le peuple de Dieu dans la louange et l’adoration, en créant une atmosphère de prière, de communion et de ferveur spirituelle...', '1765135840_Image4.jpg', '1765135840_CHOEUR DE LA COMMUNAUTE.pdf', '2025-08-21 22:52:44'),
 (7, 'LA FLAMME D’AMOUR DU CŒUR IMMACULE DE MARIE', 'ROMILDA', '•	La « Flamme d\'Amour du Cœur Immaculé de Marie » est un mouvement à dévotion mariale inspirée  de locutions intérieures reçues par  Élisabeth Kindelmann durant une longue période, en \r\nHongrie.  Il vise à répandre la \"Flamme d\'Amour\" du Cœur de Marie, qui n’est autre que Jésus ( Jésus Amour).', '1765136137_Image5.jpg', '1765136137_Presentation de la flamme d amour- Copie.pdf', '2025-08-21 22:52:44'),
 (8, 'FRATERNITE BEATITUDES PORT-GENTIL', 'PPM', 'La fraternité se compose aujourd’hui de 2 groupes :\r\n•	Des membres qui suivent un cheminement communautaire :\r\n-	2 Engagés temporaires (couple NGUIMBI), en attente de la réponse de demande d’engagement définitif\r\n-	2 Engagés temporaires (couple MABIALA)\r\n-	1 Personne en Probation (Jeff)', '1776195158_IMG-20260128-WA0086.jpg', '1778397556_2026_Présentation de la frat de POG .docx', '2025-08-21 22:52:44');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `groupe_evenements`
+--
+
+DROP TABLE IF EXISTS `groupe_evenements`;
+CREATE TABLE IF NOT EXISTS `groupe_evenements` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `groupe_id` int NOT NULL,
+  `titre` varchar(255) NOT NULL,
+  `date_evenement` date NOT NULL,
+  `lieu` varchar(255) DEFAULT NULL,
+  `description` text,
+  `image` varchar(255) DEFAULT NULL,
+  `date_ajout` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_groupe_id` (`groupe_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -273,7 +293,7 @@ CREATE TABLE IF NOT EXISTS `programme` (
   `type` enum('annuel','mensuel') DEFAULT 'annuel',
   `mois` int DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Déchargement des données de la table `programme`
@@ -281,7 +301,18 @@ CREATE TABLE IF NOT EXISTS `programme` (
 
 INSERT INTO `programme` (`id`, `affiche`, `date_ajout`, `type`, `mois`) VALUES
 (8, 'programme_6a0044787cd2a6.81446890.jpeg', '2026-05-10 09:40:24', 'annuel', 1),
-(9, 'programme_6a0046dd0cc575.62543206.jpeg', '2026-05-10 09:50:37', 'mensuel', 5);
+(10, 'programme_6a497b564ba422.71686519.jpeg', '2026-07-04 22:29:58', 'mensuel', 1),
+(11, 'programme_6a497b62a5a0d3.36636278.jpeg', '2026-07-04 22:30:10', 'mensuel', 2),
+(12, 'programme_6a497b72a31435.58581522.jpeg', '2026-07-04 22:30:26', 'mensuel', 3),
+(13, 'programme_6a497b7f2517a3.32249365.jpeg', '2026-07-04 22:30:39', 'mensuel', 4),
+(14, 'programme_6a497b8d703cd2.53011425.jpeg', '2026-07-04 22:30:53', 'mensuel', 5),
+(15, 'programme_6a497b9c4f8e16.69580488.jpeg', '2026-07-04 22:31:08', 'mensuel', 6),
+(16, 'programme_6a497bac3506a4.23192631.jpeg', '2026-07-04 22:31:24', 'mensuel', 7),
+(17, 'programme_6a497bb744a3c8.30993322.jpeg', '2026-07-04 22:31:35', 'mensuel', 8),
+(18, 'programme_6a497bc30b23a7.27514742.jpeg', '2026-07-04 22:31:47', 'mensuel', 9),
+(19, 'programme_6a497bd86c92c1.04628237.jpeg', '2026-07-04 22:32:08', 'mensuel', 10),
+(20, 'programme_6a497be3e741e6.22307856.jpeg', '2026-07-04 22:32:19', 'mensuel', 11),
+(21, 'programme_6a497bf06f6572.03601531.jpeg', '2026-07-04 22:32:32', 'mensuel', 12);
 
 -- --------------------------------------------------------
 
@@ -303,6 +334,16 @@ CREATE TABLE IF NOT EXISTS `programme_liturgique` (
 
 INSERT INTO `programme_liturgique` (`id`, `lien`, `fichier_pdf`) VALUES
 (1, 'https://www.prionseneglise.fr/wp-content/uploads/2025/01/Calendrier-liturgique2025.pdf', NULL);
+
+--
+-- Contraintes pour les tables déchargées
+--
+
+--
+-- Contraintes pour la table `groupe_evenements`
+--
+ALTER TABLE `groupe_evenements`
+  ADD CONSTRAINT `fk_groupe_evenements_groupe` FOREIGN KEY (`groupe_id`) REFERENCES `groupes_priere` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

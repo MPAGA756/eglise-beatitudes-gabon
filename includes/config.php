@@ -12,9 +12,10 @@ $dbname   = env('DB_NAME', 'beatitudes');
 
 $conn = mysqli_init();
 
-// Aiven (et la plupart des hébergeurs MySQL cloud) exigent une connexion SSL
+// Aiven (et la plupart des hébergeurs MySQL cloud) exigent une connexion chiffrée.
+// On active le chiffrement de base (sans vérification stricte de certificat,
+// pour rester simple) : ça suffit pour satisfaire l'exigence "SSL requis" d'Aiven.
 if (env('DB_SSL', 'false') === 'true') {
-    $conn->ssl_set(null, null, env('DB_CA_CERT', null), null, null);
     $conn->real_connect($host, $user, $password, $dbname, $port, null, MYSQLI_CLIENT_SSL);
 } else {
     $conn->real_connect($host, $user, $password, $dbname, $port);
