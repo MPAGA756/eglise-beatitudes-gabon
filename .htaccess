@@ -1,0 +1,49 @@
+DirectoryIndex index.php index.html
+
+# Activer le RewriteEngine
+RewriteEngine On
+
+# Forcer l'affichage de index.php par défaut
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^$ index.php [L,E=ROUTE_OK:1]
+
+# ══════════════════════════════════════════════════════════════════
+#  ROUTES CODÉES (non-descriptives)
+#  Chaque page publique n'est accessible que via un code court sans
+#  rapport avec son contenu — aucun nom de page n'apparaît jamais
+#  dans l'URL. Le flag E=ROUTE_OK:1 marque la requête comme "passée
+#  par une route légitime", vérifié juste après pour bloquer tout
+#  accès direct au nom réel du fichier.
+# ══════════════════════════════════════════════════════════════════
+RewriteRule ^b7k2$ accueil.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^q3mx$ presentation.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^z9wt$ programme.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^f2rp$ galerie.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^n8vd$ groupes_priere.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^k4ly$ groupe.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^j6ht$ calendrier.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^p1zc$ annonces.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^w5bn$ photos.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^t7qs$ videos.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^x3fg$ groupe_evenements.php [L,QSA,E=ROUTE_OK:1]
+RewriteRule ^c9mr$ save_comment.php [L,QSA,E=ROUTE_OK:1]
+
+# ── Blocage de l'accès direct aux vrais noms de fichiers ────────────
+# Empêche d'atteindre les pages via leur nom réel (avec ou sans .php),
+# que ce soit en devinant l'URL ou via un ancien lien/favori.
+# Exempté uniquement quand la requête vient d'être routée ci-dessus.
+# (Apache renomme la variable en REDIRECT_ROUTE_OK après un passage
+# interne de réécriture — on vérifie donc les deux noms possibles.)
+RewriteCond %{ENV:ROUTE_OK} !=1
+RewriteCond %{ENV:REDIRECT_ROUTE_OK} !=1
+RewriteRule ^(accueil|presentation|programme|galerie|groupes_priere|groupe|calendrier|annonces|photos|videos|groupe_evenements|save_comment)(\.php)?$ - [F,L]
+
+# Permissions
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

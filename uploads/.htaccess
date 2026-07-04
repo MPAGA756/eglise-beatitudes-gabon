@@ -1,0 +1,12 @@
+# Empêche l'exécution de scripts potentiellement dangereux
+<FilesMatch "\.(php|php5|phtml|html|htm|js|exe|sh|pl|py|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Autorise les fichiers images à être accessibles
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|bmp|svg)$">
+    Require all granted
+</FilesMatch>
+
+# Optionnel : empêche le listing du dossier
+Options -Indexes

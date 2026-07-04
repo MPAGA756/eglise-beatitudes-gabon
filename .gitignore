@@ -1,0 +1,14 @@
+# Environnement
+.env
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Dépendances (si composer est utilisé plus tard)
+vendor/

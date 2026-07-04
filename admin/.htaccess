@@ -1,0 +1,12 @@
+# Empêche l'affichage du contenu du dossier
+Options -Indexes
+
+# Bloquer tous les fichiers PHP par défaut
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Autoriser uniquement les fichiers PHP listés ci-dessous
+<FilesMatch "^(annonces_gestion\.php|calendrier_gestion\.php|commentaires_gestion\.php|dashboard\.php|galerie_gestion\.php|groupes_priere_gestion\.php|groupe_evenements_gestion\.php|login\.php|logout\.php|modifier_groupe\.php|evenements_gestion\.php|presentation_gestion\.php|programme_gestion\.php)$">
+    Require all granted
+</FilesMatch>

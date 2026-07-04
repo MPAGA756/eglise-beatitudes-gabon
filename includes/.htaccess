@@ -1,0 +1,8 @@
+# Empêche l'affichage du contenu du dossier (listing interdit)
+Options -Indexes
+
+# Interdire l'accès direct à tous les fichiers PHP dans ce dossier
+<FilesMatch "\.php$">
+  Order deny,allow
+  Deny from all
+</FilesMatch>

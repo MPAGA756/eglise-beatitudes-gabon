@@ -1,0 +1,12 @@
+DirectoryIndex index.php index.html
+
+# Activer le RewriteEngine
+RewriteEngine On
+
+# Forcer l'affichage de index.php par défaut
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^$ index.php [L]
+
+# Permissions
+Options -Indexes
